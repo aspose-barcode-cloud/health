@@ -1,0 +1,17 @@
+{
+  "name": "js-download-collector",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "collect-urls": "bin/collect-urls.js"
+  },
+  "scripts": {
+    "start": "node bin/collect-urls.js",
+    "dev": "node bin/collect-urls.js --debug 'https://menucdn.containerize.com/core/engine.min.js?v=1.0.1'",
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "jsdom": "^24.1.0"
+  },
+  "engines": { "node": ">=18" }
+}
