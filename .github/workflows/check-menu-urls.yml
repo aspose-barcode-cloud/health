@@ -16,7 +16,14 @@ jobs:
   check-urls:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      - name: Set up Node and dependencies
+        uses: actions/setup-node@v6
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+      - run: npm ci
 
       - name: Check menu URLs
         # Run with page to test
