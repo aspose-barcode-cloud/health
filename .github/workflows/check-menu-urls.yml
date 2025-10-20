@@ -1,0 +1,23 @@
+name: Check URLs
+
+on:
+  push:
+    branches:
+      - main
+  # Run on each PR to main
+  pull_request:
+    branches:
+      - main
+  # And every day at 03:00 UTC
+  schedule:
+    - cron: "0 3 * * *"
+
+jobs:
+  check-urls:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check menu URLs
+        # Run with page to test
+        run: ./check-menu-urls.bash "https://products.aspose.cloud/barcode/"
