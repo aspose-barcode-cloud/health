@@ -1,0 +1,25 @@
+{
+  "name": "js-download-collector",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "collect-urls": "bin/collect-urls.js"
+  },
+  "scripts": {
+    "update": "ncu -u --enginesNode && npm install",
+    "format": "prettier --log-level warn --write \"bin/**/*.js\" \"tests/**/*.js\"",
+    "start": "node bin/collect-urls.js",
+    "dev": "node bin/collect-urls.js --debug 'https://menucdn.containerize.com/core/engine.min.js?v=1.0.1'",
+    "test": "node tests/test.js"
+  },
+  "dependencies": {
+    "jsdom": "^26.1.0"
+  },
+  "devDependencies": {
+    "npm-check-updates": "^16.14.20",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
